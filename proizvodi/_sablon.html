@@ -56,9 +56,11 @@
           </ol>
         </nav>
 
-        <div class="row g-5 align-items-start">
+        <!-- Raspored (style.css, .product-layout): na desktopu levo slika i "Gde kupiti", desno podaci;
+             na telefonu redom slika, podaci, pa "Gde kupiti" na kraju -->
+        <div class="product-layout">
           <!-- Slika proizvoda -->
-          <div class="col-lg-6">
+          <div class="product-media">
             <div class="product-gallery reveal">
               <div class="product-image-frame">
                 <img src="{{ROOT}}{{IMAGE}}" alt="{{IMAGE_ALT}}" width="679" height="702" data-parallax="0.04">
@@ -67,7 +69,6 @@
           </div>
 
           <!-- Podaci o proizvodu -->
-          <div class="col-lg-6">
             <div class="product-info">
               <a class="product-line-chip" href="{{ROOT}}proizvodi.html#{{LINE_ID}}"><span class="dot" aria-hidden="true"></span>{{LINE_LABEL}}</a>
               <h1>{{NAME}}</h1>
@@ -78,12 +79,6 @@
 
               <!-- Opis doslovno sa focusimcshop.rs (description) -->
               <p class="product-description">{{DESCRIPTION}}</p>
-
-              <!-- Gde kupiti: lista prodavnica iz products.json ("stores") -->
-              <div class="store-box">
-                <h2 class="store-title">Gde kupiti</h2>
-                {{STORES}}
-              </div>
 
               <!-- Detalji (doslovno sa focusimcshop.rs) -->
               <div class="product-details">
@@ -130,6 +125,13 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+          <!-- Gde kupiti: lista prodavnica iz products.json ("stores") -->
+          <div class="product-stores">
+            <div class="store-box">
+              <h2 class="store-title">Gde kupiti</h2>
+              {{STORES}}
             </div>
           </div>
         </div>

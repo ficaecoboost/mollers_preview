@@ -843,18 +843,18 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
   min-height: 40px;
   padding: 0.45rem 0.85rem;
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--color-forest);
+  color: var(--color-bottle);
   text-decoration: none;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-aurora) 12%, var(--color-white));
+  border: 1px solid color-mix(in srgb, var(--color-aurora) 55%, transparent);
   border-radius: var(--radius-sm);
   transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
-.store-list svg { width: 0.75em; height: 0.75em; opacity: 0.55; transition: opacity 0.2s ease; }
+.store-list svg { width: 0.75em; height: 0.75em; opacity: 0.7; transition: opacity 0.2s ease; }
 .store-list a:hover,
-.store-list a:focus-visible { border-color: var(--color-forest); transform: translateY(-2px); }
+.store-list a:focus-visible { color: var(--color-forest); background: var(--color-aurora); border-color: var(--color-aurora); transform: translateY(-2px); }
 .store-list a:hover svg,
 .store-list a:focus-visible svg { opacity: 1; }
 .store-list a:active { transform: translateY(0); }
@@ -892,7 +892,20 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
 .page-hero .breadcrumb-item.active,
 .page-hero .breadcrumb-item + .breadcrumb-item::before { color: var(--color-text-on-dark-muted); }
 
-.product-gallery { position: sticky; top: calc(var(--header-height) + 24px); }
+/* Raspored: telefon = slika, podaci, "Gde kupiti" na kraju; desktop = levo slika i "Gde kupiti", desno podaci */
+.product-layout { display: grid; gap: 3rem; }
+@media (min-width: 992px) {
+  .product-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "media info" "stores info";
+    row-gap: var(--space-md);
+    align-items: start;
+  }
+  .product-media { grid-area: media; }
+  .product-info { grid-area: info; }
+  .product-stores { grid-area: stores; }
+}
 .product-image-frame {
   position: relative;
   border-radius: var(--radius-lg);
@@ -933,7 +946,6 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
 .product-description { font-size: 1.05rem; }
 
 .store-box {
-  margin: var(--space-lg) 0;
   padding: var(--space-md);
   background: var(--glass-light);
   border: 1px solid var(--color-border);
@@ -942,7 +954,7 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.store-title { font-size: 1.05rem; font-weight: 600; color: var(--color-forest); margin-bottom: 0.85rem; }
+.store-title { font-size: 1.3rem; font-weight: 700; color: var(--color-bottle); margin-bottom: 0.9rem; }
 
 /* Akordeon sa detaljima */
 .product-details .accordion {

@@ -60,7 +60,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <!-- Fontovi se ne "preload"-uju: preload fonta zahteva CORS, a on puca kad se sajt otvori direktno iz foldera (file://) -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=a84ec79c">
+<link rel="stylesheet" href="../assets/css/style.css?v=54d32871">
 <meta name="theme-color" content="#21453a">
 <script>
   /* Uvodna animacija (kap ulja + logo, 1 s): pri svakom učitavanju (i osvežavanju),
@@ -192,9 +192,11 @@
           </ol>
         </nav>
 
-        <div class="row g-5 align-items-start">
+        <!-- Raspored (style.css, .product-layout): na desktopu levo slika i "Gde kupiti", desno podaci;
+             na telefonu redom slika, podaci, pa "Gde kupiti" na kraju -->
+        <div class="product-layout">
           <!-- Slika proizvoda -->
-          <div class="col-lg-6">
+          <div class="product-media">
             <div class="product-gallery reveal">
               <div class="product-image-frame">
                 <img src="../assets/img/products/omega-3-tutti-frutti.png" alt="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti, pakovanje 250 ml" width="679" height="702" data-parallax="0.04">
@@ -203,7 +205,6 @@
           </div>
 
           <!-- Podaci o proizvodu -->
-          <div class="col-lg-6">
             <div class="product-info">
               <a class="product-line-chip" href="../proizvodi.html#ulje"><span class="dot" aria-hidden="true"></span>Ulje</a>
               <h1>Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti</h1>
@@ -214,24 +215,6 @@
 
               <!-- Opis doslovno sa focusimcshop.rs (description) -->
               <p class="product-description"><strong>Möller's Omega-3 ulje jetre bakalara sa tutti-frutti ukusom</strong> je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.</p>
-
-              <!-- Gde kupiti: lista prodavnica iz products.json ("stores") -->
-              <div class="store-box">
-                <h2 class="store-title">Gde kupiti</h2>
-                <ul class="store-list">
-  <li><a href="https://focusimcshop.rs/mollers/" target="_blank" rel="noopener" data-track="prodavnica" data-store="Focus IMC shop" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Focus IMC shop <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.dm.rs/search?query=m%C3%B6ller%27s&amp;searchProviderType=dm-products" target="_blank" rel="noopener" data-track="prodavnica" data-store="dm" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">dm <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.omega3norway.rs/kategorija/mollers/" target="_blank" rel="noopener" data-track="prodavnica" data-store="Omega-3 Norway" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Omega-3 Norway <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.lilly.rs/catalogsearch/result/?q=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Lilly" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Lilly <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.apotekajankovic.rs/pretraga/omega%203?fm=368" target="_blank" rel="noopener" data-track="prodavnica" data-store="Apoteka Janković" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Apoteka Janković <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://benu.rs/search?q=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="BENU" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">BENU <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.drmax.rs/catalogsearch/result/?q=mollers" target="_blank" rel="noopener" data-track="prodavnica" data-store="Dr.Max" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Dr.Max <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.aksa.rs/proizvodi?search=moller%20s" target="_blank" rel="noopener" data-track="prodavnica" data-store="AKSA" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">AKSA <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://shop.apotekairisfarm.rs/?s=mollers" target="_blank" rel="noopener" data-track="prodavnica" data-store="Apoteka Irisfarm" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Apoteka Irisfarm <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.adonisapoteka.rs/pretraga?search=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Adonis apoteka" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Adonis apoteka <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-  <li><a href="https://www.marketzdravlja.rs/?s=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Market zdravlja" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Market zdravlja <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
-</ul>
-              </div>
 
               <!-- Detalji (doslovno sa focusimcshop.rs) -->
               <div class="product-details">
@@ -278,6 +261,25 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+          <!-- Gde kupiti: lista prodavnica iz products.json ("stores") -->
+          <div class="product-stores">
+            <div class="store-box">
+              <h2 class="store-title">Gde kupiti</h2>
+              <ul class="store-list">
+  <li><a href="https://focusimcshop.rs/mollers/" target="_blank" rel="noopener" data-track="prodavnica" data-store="Focus IMC shop" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Focus IMC shop <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.dm.rs/search?query=m%C3%B6ller%27s&amp;searchProviderType=dm-products" target="_blank" rel="noopener" data-track="prodavnica" data-store="dm" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">dm <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.omega3norway.rs/kategorija/mollers/" target="_blank" rel="noopener" data-track="prodavnica" data-store="Omega-3 Norway" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Omega-3 Norway <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.lilly.rs/catalogsearch/result/?q=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Lilly" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Lilly <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.apotekajankovic.rs/pretraga/omega%203?fm=368" target="_blank" rel="noopener" data-track="prodavnica" data-store="Apoteka Janković" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Apoteka Janković <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://benu.rs/search?q=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="BENU" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">BENU <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.drmax.rs/catalogsearch/result/?q=mollers" target="_blank" rel="noopener" data-track="prodavnica" data-store="Dr.Max" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Dr.Max <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.aksa.rs/proizvodi?search=moller%20s" target="_blank" rel="noopener" data-track="prodavnica" data-store="AKSA" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">AKSA <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://shop.apotekairisfarm.rs/?s=mollers" target="_blank" rel="noopener" data-track="prodavnica" data-store="Apoteka Irisfarm" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Apoteka Irisfarm <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.adonisapoteka.rs/pretraga?search=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Adonis apoteka" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Adonis apoteka <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+  <li><a href="https://www.marketzdravlja.rs/?s=moller%27s" target="_blank" rel="noopener" data-track="prodavnica" data-store="Market zdravlja" data-product-name="Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti">Market zdravlja <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg><span class="visually-hidden"> (otvara se u novom prozoru)</span></a></li>
+</ul>
             </div>
           </div>
         </div>
@@ -439,7 +441,7 @@
 
   <!-- START: scripts -->
 <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-<script src="../assets/js/main.js?v=a84ec79c" defer></script>
+<script src="../assets/js/main.js?v=54d32871" defer></script>
 <!-- END: scripts -->
 </body>
 </html>
