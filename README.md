@@ -14,7 +14,8 @@ Skript:
 1. pravi 10 stranica u `proizvodi/` iz `data/products.json` + `proizvodi/_sablon.html`,
 2. ubacuje header, footer, GTM i cookie baner iz `partials/` u sve stranice,
 3. pod svaki proizvod i u sekciju "Gde kupiti" na početnoj ubacuje listu prodavnica iz `data/products.json` (`stores`),
-4. upozori te ako nađe dugu crtu ("–" ili "—") ili nepopunjenu oznaku.
+4. linkovima ka `style.css` i `main.js` dodaje oznaku verzije (`?v=...`), da browser posle objave ne koristi stari fajl iz keša,
+5. upozori te ako nađe dugu crtu ("–" ili "—") ili nepopunjenu oznaku.
 
 Ako se na kraju pojavi "Provere prosle bez upozorenja", sve je u redu.
 

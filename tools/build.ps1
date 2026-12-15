@@ -50,9 +50,15 @@ function Set-Block([string]$Html, [string]$Name, [string]$Content) {
   return [regex]::Replace($Html, $pattern, $evaluator)
 }
 
-# Oznaka u partial-ima: {{ROOT}}
+# Verzija CSS/JS fajlova ({{V}} u partial-ima: style.css?v=...). Menja se sama kad se style.css ili main.js promene,
+# pa browser posle objave ne koristi stari fajl iz keša.
+$assetText = (Read-Text (Join-Path $Root 'assets\css\style.css')) + (Read-Text (Join-Path $Root 'assets\js\main.js'))
+$md5 = [Security.Cryptography.MD5]::Create()
+$AssetVersion = ([BitConverter]::ToString($md5.ComputeHash([Text.Encoding]::UTF8.GetBytes($assetText))) -replace '-', '').Substring(0, 8).ToLower()
+
+# Oznake u partial-ima: {{ROOT}} i {{V}}
 function Resolve-Tokens([string]$Html, [string]$RootPrefix) {
-  return $Html.Replace('{{ROOT}}', $RootPrefix)
+  return $Html.Replace('{{ROOT}}', $RootPrefix).Replace('{{V}}', $AssetVersion)
 }
 
 # --- PODACI ------------------------------------------------------------------
@@ -62,7 +68,7 @@ $lines = @{}
 foreach ($l in $data.lines) { $lines[$l.id] = $l }
 
 $arrowIcon = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></svg>'
-$externalIcon = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg>'
+$externalIcon = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg>'
 
 # Lista prodavnica (male zaobljene oznake). Na stranici proizvoda šalje i naziv proizvoda u merenje klikova.
 function New-StoreList([string]$ProductName) {
