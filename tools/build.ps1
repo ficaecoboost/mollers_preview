@@ -9,7 +9,7 @@
   3. U SVE .html stranice ubacuje delove iz partials/ između oznaka
        <!-- START: header -->  ...  <!-- END: header -->
      i sam podešava putanje (../ za stranice u podfolderima)
-  4. Proverava da nema dugih crta i da svi linkovi ka shopu imaju UTM
+  4. Proverava da nema dugih crta i nepopunjenih oznaka
 
   Ništa se ne instalira - koristi samo PowerShell koji je već na Windows-u.
 #>
@@ -19,8 +19,6 @@ $ErrorActionPreference = 'Stop'
 # --- PODEŠAVANJA -----------------------------------------------------------
 $Root            = Split-Path -Parent $PSScriptRoot
 $SiteUrl         = 'https://www.mollers.co.rs'      # TODO: potvrditi www ili bez www
-$ShopCategoryUrl = 'https://focusimcshop.rs/mollers/prodavnica/category-mollers/'
-$UtmBase         = 'utm_source=mollers.co.rs&utm_medium=referral&utm_campaign=mollers_brand_site'
 $Partials        = @('gtm-head', 'gtm-body', 'head-assets', 'header', 'footer', 'cookie-banner', 'scripts')
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -28,12 +26,6 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 # --- POMOĆNE FUNKCIJE ------------------------------------------------------
 function Read-Text([string]$Path) { [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) }
 function Write-Text([string]$Path, [string]$Text) { [IO.File]::WriteAllText($Path, $Text, $Utf8NoBom) }
-
-# Link ka shopu sa UTM parametrima. $Content = slug proizvoda ili pozicija (header, footer...)
-function Get-ShopLink([string]$Url, [string]$Content) {
-  $sep = if ($Url.Contains('?')) { '&' } else { '?' }
-  return ($Url + $sep + $UtmBase + '&utm_content=' + $Content) -replace '&', '&amp;'
-}
 
 # Bezbedan tekst za HTML (samo & < > ")
 function ConvertTo-HtmlText([string]$Text) {
@@ -58,11 +50,9 @@ function Set-Block([string]$Html, [string]$Name, [string]$Content) {
   return [regex]::Replace($Html, $pattern, $evaluator)
 }
 
-# Oznake u partial-ima: {{ROOT}} i {{SHOP:pozicija}}
+# Oznaka u partial-ima: {{ROOT}}
 function Resolve-Tokens([string]$Html, [string]$RootPrefix) {
-  $Html = $Html.Replace('{{ROOT}}', $RootPrefix)
-  $evaluator = [System.Text.RegularExpressions.MatchEvaluator] { param($m) Get-ShopLink $ShopCategoryUrl $m.Groups[1].Value }
-  return [regex]::Replace($Html, '\{\{SHOP:([a-z0-9-]+)\}\}', $evaluator)
+  return $Html.Replace('{{ROOT}}', $RootPrefix)
 }
 
 # --- PODACI ------------------------------------------------------------------
@@ -72,14 +62,24 @@ $lines = @{}
 foreach ($l in $data.lines) { $lines[$l.id] = $l }
 
 $arrowIcon = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></svg>'
+$externalIcon = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg>'
+
+# Lista prodavnica (male zaobljene oznake). Na stranici proizvoda šalje i naziv proizvoda u merenje klikova.
+function New-StoreList([string]$ProductName) {
+  $productAttr = if ($ProductName) { " data-product-name=`"$ProductName`"" } else { '' }
+  $items = (@($data.stores) | ForEach-Object {
+    $storeName = ConvertTo-HtmlText $_.name
+    "  <li><a href=`"$(ConvertTo-HtmlText $_.url)`" target=`"_blank`" rel=`"noopener`" data-track=`"prodavnica`" data-store=`"$storeName`"$productAttr>$storeName $externalIcon<span class=`"visually-hidden`"> (otvara se u novom prozoru)</span></a></li>"
+  }) -join "`n"
+  return "<ul class=`"store-list`">`n$items`n</ul>"
+}
 
 # Kartica jednog proizvoda (koristi se na Proizvodi, Početnoj i u "Iz iste linije")
 function New-ProductCard($p, [string]$RootPrefix, [string]$ColClass) {
   $line = $lines[$p.line]
   $page = "$($RootPrefix)proizvodi/$($p.slug).html"
   $name = ConvertTo-HtmlText $p.name
-  $meta = if ($p.line -eq 'kapsule') { $p.package } else { "$($p.flavor) · $($p.package)" }
-  $shop = Get-ShopLink $p.shopUrl $p.slug
+  $meta = "$($p.flavor) · $($p.package)"
   return @"
 <div class="$ColClass product-grid-item reveal" data-line="$($p.line)">
   <article class="product-card" style="--accent: $($p.accent);">
@@ -92,7 +92,6 @@ function New-ProductCard($p, [string]$RootPrefix, [string]$ColClass) {
       <p class="product-card-meta">$(ConvertTo-HtmlText $meta)</p>
       <div class="product-card-actions">
         <a class="btn-outline-brand btn-sm-brand" href="$page" aria-label="Detaljnije: $name">Detaljnije</a>
-        <a class="btn-brand btn-sm-brand" href="$shop" target="_blank" rel="noopener" aria-label="Naruči: $name (otvara focusimcshop.rs)" data-track="naruci" data-product-name="$name" data-product-line="$($p.line)">Naruči</a>
       </div>
     </div>
   </article>
@@ -104,7 +103,7 @@ function New-ProductCard($p, [string]$RootPrefix, [string]$ColClass) {
 function New-LineCard($line, [int]$Index) {
   $items = @($products | Where-Object { $_.line -eq $line.id })
   $flavors = ($items | ForEach-Object {
-    $label = if ($line.id -eq 'kapsule') { $_.cardName } else { $_.flavor -replace '^ukus ', '' }
+    $label = if ($line.id -eq 'kapsule') { $_.cardName } else { $_.flavorName }
     "      <li><a href=`"proizvodi/$($_.slug).html`" style=`"--accent: $($_.accent);`"><span class=`"dot`" aria-hidden=`"true`"></span>$(ConvertTo-HtmlText $label)</a></li>"
   }) -join "`n"
   # InvariantCulture: CSS traži decimalnu tačku (srpski format bi dao zarez)
@@ -162,12 +161,16 @@ foreach ($p in $products) {
   $canonical = "$SiteUrl/proizvodi/$($p.slug).html"
   $plainName = $p.name
 
+  # Pakovanje za tekst: kod kapsula "112/30 kom. kapsule", kod ostalih "250 ml"
+  $packageLabel = if ($p.line -eq 'kapsule') { "$($p.package) $($p.flavor)" } else { $p.package }
+
   # Meta title i description (može se pregaziti poljem metaTitle / metaDescription u JSON-u)
+  # cardName je zvanični skraćeni naziv i već počinje sa "Möller's"
   $metaTitle = if ($p.metaTitle) { $p.metaTitle }
-               elseif ($p.line -eq 'kapsule') { "$($p.name), $($p.package)" }
-               else { "$($p.cardName), $($p.flavor) | Möller's" }
-  $metaDesc = if ($p.metaDescription) { $p.metaDescription } else { "$($p.shortDescription) Sastav, način upotrebe i poručivanje." }
-  if ($metaDesc.Length -gt 155) { $metaDesc = $p.shortDescription }
+               elseif ($p.line -eq 'kapsule') { "$($p.cardName), $packageLabel" }
+               else { "$($p.cardName), $($p.flavor)" }
+  $metaDesc = if ($p.metaDescription) { $p.metaDescription } else { "$($p.name), $packageLabel. Sastav, način upotrebe i gde kupiti." }
+  if ($metaDesc.Length -gt 155) { $metaDesc = "$($p.name), $packageLabel." }
 
   # Schema.org: Product + BreadcrumbList (bez cena i ocena)
   $schema = [ordered]@{
@@ -181,7 +184,7 @@ foreach ($p in $products) {
         'brand'       = [ordered]@{ '@type' = 'Brand'; 'name' = "Möller's" }
         'manufacturer'= [ordered]@{ '@type' = 'Organization'; 'name' = 'Orkla Health AS' }
         'category'    = $line.label
-        'url'         = $p.shopUrl
+        'url'         = $canonical
       },
       [ordered]@{
         '@type' = 'BreadcrumbList'
@@ -209,7 +212,6 @@ foreach ($p in $products) {
     '{{NAME}}'              = ConvertTo-HtmlText $p.name
     '{{PACKAGE}}'           = ConvertTo-HtmlText $p.package
     '{{FLAVOR}}'            = ConvertTo-HtmlText $p.flavor
-    '{{SHORT_DESCRIPTION}}' = Format-Text $p.shortDescription
     '{{DESCRIPTION}}'       = Format-Text $p.description
     '{{HEALTH_INFO}}'       = New-ParagraphsHtml $p.healthInfo
     '{{INGREDIENTS}}'       = New-ParagraphsHtml $p.ingredients
@@ -217,8 +219,8 @@ foreach ($p in $products) {
     '{{USAGE}}'             = $usage
     '{{WARNINGS}}'          = Format-Text $p.warnings
     '{{IMAGE}}'             = $p.image
-    '{{IMAGE_ALT}}'         = ConvertTo-HtmlText "$($p.name), pakovanje $($p.package)"
-    '{{SHOP_URL}}'          = Get-ShopLink $p.shopUrl $p.slug
+    '{{IMAGE_ALT}}'         = ConvertTo-HtmlText "$($p.name), pakovanje $packageLabel"
+    '{{STORES}}'            = New-StoreList (ConvertTo-HtmlText $p.name)
   }
 
   # Ukloni komentar sa uputstvom sa vrha šablona
@@ -279,9 +281,10 @@ foreach ($file in $pages) {
     $html = Set-Block $html 'filter-buttons' ($btns -join "`n")
   }
 
-  # Opšti "Naruči" linkovi u stranici: <a href="" data-shop="pozicija"> dobijaju UTM link ka Möller's kategoriji
-  $shopEvaluator = [System.Text.RegularExpressions.MatchEvaluator] { param($m) 'href="' + (Get-ShopLink $ShopCategoryUrl $m.Groups[1].Value) + '"' }
-  $html = [regex]::Replace($html, 'href="[^"]*"(?=[^>]*\bdata-shop="([a-z0-9-]+)")', $shopEvaluator)
+  # Lista prodavnica van stranica proizvoda (npr. sekcija "Gde kupiti" na početnoj)
+  if ($html.Contains('<!-- START: stores -->')) {
+    $html = Set-Block $html 'stores' (New-StoreList '')
+  }
 
   foreach ($name in $Partials) {
     if ($html.Contains("<!-- START: $name -->")) {
@@ -318,11 +321,6 @@ foreach ($file in (Get-ChildItem -Path $Root -Filter *.html -Recurse | Where-Obj
   $rel = $file.FullName.Substring($Root.Length + 1)
   # Duge crte (— i –) nisu dozvoljene u tekstu
   if ($html -match "[–—]") { Write-Host "  UPOZORENJE: duga crta u $rel" -ForegroundColor Yellow; $problems++ }
-  # Svaki link za kupovinu (proizvod ili prodavnica na focusimcshop.rs) mora imati UTM.
-  # Canonical i linkovi ka originalnim blog člancima se ne proveravaju.
-  foreach ($m in [regex]::Matches($html, '<a [^>]*href="(https://focusimcshop\.rs/(?:proizvod|mollers/prodavnica)[^"]*)"')) {
-    if ($m.Groups[1].Value -notmatch 'utm_source=mollers\.co\.rs') { Write-Host "  UPOZORENJE: shop link bez UTM u $rel -> $($m.Groups[1].Value)" -ForegroundColor Yellow; $problems++ }
-  }
   # Zaostale oznake iz šablona
   if ($file.Name -notlike '_*' -and $html -match '\{\{[A-Z_:a-z-]+\}\}') { Write-Host "  UPOZORENJE: nepopunjena oznaka u $rel" -ForegroundColor Yellow; $problems++ }
 }

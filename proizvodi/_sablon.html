@@ -76,18 +76,13 @@
                 <span>{{FLAVOR}}</span>
               </div>
 
-              <!-- Naš kratak uvod (shortDescription) -->
-              <p class="lead">{{SHORT_DESCRIPTION}}</p>
               <!-- Opis doslovno sa focusimcshop.rs (description) -->
               <p class="product-description">{{DESCRIPTION}}</p>
 
-              <div class="order-box">
-                <a class="btn-brand btn-lg-brand" href="{{SHOP_URL}}" target="_blank" rel="noopener"
-                   data-track="naruci" data-product-name="{{NAME}}" data-product-line="{{LINE_ID}}">
-                  Naruči
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></svg>
-                </a>
-                <small class="shop-note text-center">Poručivanje se vrši na focusimcshop.rs</small>
+              <!-- Gde kupiti: lista prodavnica iz products.json ("stores") -->
+              <div class="store-box">
+                <h2 class="store-title">Gde kupiti</h2>
+                {{STORES}}
               </div>
 
               <!-- Detalji (doslovno sa focusimcshop.rs) -->
@@ -154,13 +149,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Lepljivo dugme za mobilni -->
-    <div class="sticky-order" aria-hidden="true">
-      <span>{{NAME}}</span>
-      <a class="btn-brand btn-sm-brand" href="{{SHOP_URL}}" target="_blank" rel="noopener" tabindex="-1"
-         data-track="naruci" data-product-name="{{NAME}}" data-product-line="{{LINE_ID}}">Naruči</a>
-    </div>
   </main>
 
   <!-- START: footer -->

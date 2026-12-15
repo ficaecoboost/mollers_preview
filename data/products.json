@@ -1,25 +1,39 @@
 {
-  "_napomena": "JEDINI izvor podataka o proizvodima. Posle svake izmene pokreni tools/build.ps1. Tekstovi (description, healthInfo, ingredients, nutrition, usage, warnings) su doslovno sa focusimcshop.rs. shortDescription je nas tekst (bez zdravstvenih tvrdnji). **tekst** = podebljano.",
+  "_napomena": "JEDINI izvor podataka o proizvodima. Posle svake izmene pokreni tools/build.ps1. Tekstovi (description, healthInfo, ingredients, nutrition, usage, warnings) su doslovno sa focusimcshop.rs. name = zvanicni pun naziv, cardName = zvanicni skraceni naziv (oba po regulativi, ne menjati bez odobrenja klijenta). flavorName = ukus u nominativu (kartice linija na pocetnoj). Uvek pisati Möller's (umlaut + ravan apostrof). **tekst** = podebljano.",
+  "_napomena_stores": "Prodavnice ispod svakog proizvoda i na pocetnoj (sekcija Gde kupiti). Redosled = redosled prikaza. Linkovi su pretrage Moller's proizvoda na sajtu prodavca.",
+  "stores": [
+    { "name": "Focus IMC shop", "url": "https://focusimcshop.rs/mollers/" },
+    { "name": "dm", "url": "https://www.dm.rs/search?query=m%C3%B6ller%27s&searchProviderType=dm-products" },
+    { "name": "Omega-3 Norway", "url": "https://www.omega3norway.rs/kategorija/mollers/" },
+    { "name": "Lilly", "url": "https://www.lilly.rs/catalogsearch/result/?q=moller%27s" },
+    { "name": "Apoteka Janković", "url": "https://www.apotekajankovic.rs/pretraga/omega%203?fm=368" },
+    { "name": "BENU", "url": "https://benu.rs/search?q=moller%27s" },
+    { "name": "Dr.Max", "url": "https://www.drmax.rs/catalogsearch/result/?q=mollers" },
+    { "name": "AKSA", "url": "https://www.aksa.rs/proizvodi?search=moller%20s" },
+    { "name": "Apoteka Irisfarm", "url": "https://shop.apotekairisfarm.rs/?s=mollers" },
+    { "name": "Adonis apoteka", "url": "https://www.adonisapoteka.rs/pretraga?search=moller%27s" },
+    { "name": "Market zdravlja", "url": "https://www.marketzdravlja.rs/?s=moller%27s" }
+  ],
   "lines": [
     {
       "id": "ulje",
-      "label": "Ulje jetre bakalara",
+      "label": "Ulje",
       "filterLabel": "Ulje",
       "intro": "Prepoznatljiva zelena boca. Möller's ulje jetre bakalara iz Norveške, u tri ukusa.",
       "image": "assets/img/products/omega-3-limun.png"
     },
     {
       "id": "jelly-fish",
-      "label": "Jelly Fish gumene ribice",
-      "filterLabel": "Jelly Fish",
+      "label": "Gumene ribice",
+      "filterLabel": "Gumene ribice",
       "intro": "Möller's omega-3 u obliku gumenih ribica, u četiri ukusa.",
       "image": "assets/img/products/jelly-fish-jagoda.jpg"
     },
     {
       "id": "kapsule",
-      "label": "Kapsule",
-      "filterLabel": "Kapsule",
-      "intro": "FORTE Omega-3, OMEGACORE i Total. Möller's u obliku kapsula.",
+      "label": "Kapsule i tablete",
+      "filterLabel": "Kapsule i tablete",
+      "intro": "Möller's FORTE Omega-3, Möller's OMEGACORE i Möller's Total, u obliku kapsula i tableta.",
       "image": "assets/img/products/forte-omega-3.png"
     }
   ],
@@ -27,13 +41,13 @@
     {
       "slug": "omega-3-jabuka",
       "name": "Möller's Omega-3 ulje jetre bakalara, ukus jabuke",
-      "cardName": "Omega-3 ulje jetre bakalara",
+      "cardName": "Möller's Omega-3 ulje jetre bakalara",
       "flavor": "ukus jabuke",
+      "flavorName": "jabuka",
       "line": "ulje",
       "accent": "#8BC53F",
       "package": "250 ml",
-      "shortDescription": "Klasično Möller's ulje jetre bakalara iz Norveške, sa prirodnom aromom jabuke.",
-      "description": "**Möller’s Omega-3** ulje jetre bakalara sa ukusom jabuke je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
+      "description": "**Möller's Omega-3** ulje jetre bakalara sa ukusom jabuke je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
       "healthInfo": [
         "EPA i DHA doprinose normalnoj funkciji srca. Koristan efekat se postiže dnevnim unosom od 250 mg EPA i DHA. DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan efekat se postiže dnevnim unosom od 250 mg DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema i očuvanju kostiju. Vitamin A doprinosi održavanju normalnog vida i funkcije imunog sistema. Vitamin E doprinosi zaštiti ćelija od oksidativnog stresa.",
         "Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
@@ -59,19 +73,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/omega-3-jabuka.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-ukus-jabuka/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-ukus-jabuka/"
     },
     {
       "slug": "omega-3-tutti-frutti",
       "name": "Möller's Omega-3 ulje jetre bakalara, ukus tutti-frutti",
-      "cardName": "Omega-3 ulje jetre bakalara",
+      "cardName": "Möller's Omega-3 ulje jetre bakalara",
       "flavor": "ukus tutti-frutti",
+      "flavorName": "tutti-frutti",
       "line": "ulje",
       "accent": "#3B7DD8",
       "package": "250 ml",
-      "shortDescription": "Möller's ulje jetre bakalara sa voćnom tutti-frutti aromom.",
-      "description": "**Möller’s Omega-3 ulje jetre bakalara sa tutti-frutti ukusom** je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
+      "description": "**Möller's Omega-3 ulje jetre bakalara sa tutti-frutti ukusom** je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
       "healthInfo": [
         "EPA i DHA doprinose normalnoj funkciji srca. Koristan efekat se postiže dnevnim unosom od 250 mg EPA i DHA. DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan efekat se postiže dnevnim unosom od 250 mg DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema i očuvanju kostiju. Vitamin A doprinosi održavanju normalnog vida i funkcije imunog sistema. Vitamin E doprinosi zaštiti ćelija od oksidativnog stresa.",
         "Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
@@ -97,19 +110,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/omega-3-tutti-frutti.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-kids-250ml/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-kids-250ml/"
     },
     {
       "slug": "omega-3-limun",
       "name": "Möller's Omega-3 ulje jetre bakalara, ukus limuna",
-      "cardName": "Omega-3 ulje jetre bakalara",
+      "cardName": "Möller's Omega-3 ulje jetre bakalara",
       "flavor": "ukus limuna",
+      "flavorName": "limun",
       "line": "ulje",
       "accent": "#F2B705",
       "package": "250 ml",
-      "shortDescription": "Möller's ulje jetre bakalara sa prirodnom aromom limuna.",
-      "description": "**Möller’s Omega-3** ulje jetre bakalara sa ukusom limuna je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
+      "description": "**Möller's Omega-3** ulje jetre bakalara sa ukusom limuna je dodatak ishrani koji predstavlja izvor omega-3 masnih kiselina (eikozapentaenska kiselina: EPA i dokozaheksaenska kiselina: DHA) i vitamina A, D, i E.",
       "healthInfo": [
         "EPA i DHA doprinose normalnoj funkciji srca. Koristan efekat se postiže dnevnim unosom od 250 mg EPA i DHA. DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan efekat se postiže dnevnim unosom od 250 mg DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema i očuvanju kostiju. Vitamin A doprinosi održavanju normalnog vida i funkcije imunog sistema. Vitamin E doprinosi zaštiti ćelija od oksidativnog stresa.",
         "Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
@@ -135,19 +147,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/omega-3-limun.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-citron/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-citron/"
     },
     {
       "slug": "jelly-fish-kola",
-      "name": "Möller's Omega-3 Jelly Fish, ukus kole",
-      "cardName": "Omega-3 Jelly Fish gumene ribice",
+      "name": "Möller's Omega-3 Jelly Fish - gumene ribice, ukus kole",
+      "cardName": "Möller's Omega-3 Jelly Fish - gumene ribice",
       "flavor": "ukus kole",
+      "flavorName": "kola",
       "line": "jelly-fish",
       "accent": "#A0522D",
       "package": "36 gumenih ribica",
-      "shortDescription": "Möller's Omega-3 gumene ribice sa ukusom kole, bez dodatog šećera.",
-      "description": "**Möller’s Omega-3 Jelly Fish - gumene ribice, sa ukusom kole** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
+      "description": "**Möller's Omega-3 Jelly Fish - gumene ribice, sa ukusom kole** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
       "healthInfo": [
         "DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan učinak se postiže dnevnim unosom od 250 mg DHA. EPA i DHA doprinose normalnoj funkciji srca. Koristan učinak se postiže dnevnim unosom od 250 mg EPA i DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema, održavanju normalnih kostiju i zuba, i potreban je za normalan rast i razvoj kostiju kod dece."
       ],
@@ -169,19 +180,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/jelly-fish-kola.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-kola/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-kola/"
     },
     {
       "slug": "jelly-fish-jagoda",
-      "name": "Möller's Omega-3 Jelly Fish, ukus jagode",
-      "cardName": "Omega-3 Jelly Fish gumene ribice",
+      "name": "Möller's Omega-3 Jelly Fish - gumene ribice, ukus jagode",
+      "cardName": "Möller's Omega-3 Jelly Fish - gumene ribice",
       "flavor": "ukus jagode",
+      "flavorName": "jagoda",
       "line": "jelly-fish",
       "accent": "#E2343B",
       "package": "36 gumenih ribica",
-      "shortDescription": "Möller's Omega-3 gumene ribice sa ukusom jagode, bez dodatog šećera.",
-      "description": "**Möller’s Omega-3 Jelly Fish - gumene ribice, sa ukusom jagode** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
+      "description": "**Möller's Omega-3 Jelly Fish - gumene ribice, sa ukusom jagode** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
       "healthInfo": [
         "DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan učinak se postiže dnevnim unosom od 250 mg DHA. EPA i DHA doprinose normalnoj funkciji srca. Koristan učinak se postiže dnevnim unosom od 250 mg EPA i DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema, održavanju normalnih kostiju i zuba, i potreban je za normalan rast i razvoj kostiju kod dece."
       ],
@@ -203,19 +213,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/jelly-fish-jagoda.jpg",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-jagoda/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-jagoda/"
     },
     {
       "slug": "jelly-fish-narandza",
-      "name": "Möller's Omega-3 Jelly Fish, ukus narandže",
-      "cardName": "Omega-3 Jelly Fish gumene ribice",
+      "name": "Möller's Omega-3 Jelly Fish - gumene ribice, ukus narandže",
+      "cardName": "Möller's Omega-3 Jelly Fish - gumene ribice",
       "flavor": "ukus narandže",
+      "flavorName": "narandža",
       "line": "jelly-fish",
       "accent": "#F28C1E",
       "package": "36 gumenih ribica",
-      "shortDescription": "Möller's Omega-3 gumene ribice sa ukusom narandže, bez dodatog šećera.",
-      "description": "**Möller’s Omega-3 Jelly Fish - gumene ribice, sa ukusom narandže** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
+      "description": "**Möller's Omega-3 Jelly Fish - gumene ribice, sa ukusom narandže** je dodatak ishrani sa zaslađivačima, bez dodatog šećera. Predstavlja **izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
       "healthInfo": [
         "DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan učinak se postiže dnevnim unosom od 250 mg DHA. EPA i DHA doprinose normalnoj funkciji srca. Koristan učinak se postiže dnevnim unosom od 250 mg EPA i DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema, održavanju normalnih kostiju i zuba, i potreban je za normalan rast i razvoj kostiju kod dece."
       ],
@@ -237,19 +246,18 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/jelly-fish-narandza.jpg",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-narandza/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-narandza/"
     },
     {
       "slug": "jelly-fish-marakuja",
-      "name": "Möller's Omega-3 Jelly Fish, ukus marakuje",
-      "cardName": "Omega-3 Jelly Fish gumene ribice",
+      "name": "Möller's Omega-3 Jelly Fish - gumene ribice, ukus marakuje, dodatak ishrani sa zaslađivačem",
+      "cardName": "Möller's Omega-3 Jelly Fish - gumene ribice",
       "flavor": "ukus marakuje",
+      "flavorName": "marakuja",
       "line": "jelly-fish",
       "accent": "#9B4DCA",
       "package": "27 gumenih ribica",
-      "shortDescription": "Möller's Omega-3 gumene ribice sa ukusom marakuje, jedna ribica dnevno.",
-      "description": "**Möller’s Omega-3 Jelly Fish - gumene ribice sa ukusom marakuje** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
+      "description": "**Möller's Omega-3 Jelly Fish - gumene ribice sa ukusom marakuje** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D**.",
       "healthInfo": [
         "DHA doprinosi održavanju normalne funkcije mozga i vida. Koristan učinak se postiže dnevnim unosom od 250 mg DHA. EPA i DHA doprinose normalnoj funkciji srca. Koristan učinak se postiže dnevnim unosom od 250 mg EPA i DHA. Vitamin D doprinosi normalnoj funkciji imunog sistema, održavanju normalnih kostiju i zuba, i potreban je za normalan rast i razvoj kostiju kod dece. Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
       ],
@@ -271,19 +279,17 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/jelly-fish-marakuja.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-gumene-ribice-ukus-marakuje/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omega-3-jelly-fish-gumene-ribice-ukus-marakuje/"
     },
     {
       "slug": "forte-omega-3",
-      "name": "Möller's FORTE Omega-3",
-      "cardName": "FORTE Omega-3",
+      "name": "Möller's FORTE Omega-3, dodatak ishrani",
+      "cardName": "Möller's FORTE Omega-3",
       "flavor": "kapsule",
       "line": "kapsule",
       "accent": "#D4A72C",
-      "package": "112 kapsula ili 30 kapsula",
-      "shortDescription": "Möller's omega-3 u obliku kapsula, u pakovanju od 112 ili 30 kapsula.",
-      "description": "**Möller’s FORTE Omega-3** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D i E**.",
+      "package": "112/30 kom.",
+      "description": "**Möller's FORTE Omega-3** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina (EPA i DHA) i vitamina D i E**.",
       "healthInfo": [
         "Vitamin D doprinosi normalnoj funkciji imunog sistema i potreban je za normalan rast i razvoj kostiju kod dece. Vitamin E doprinosi zaštiti ćelija od oksidativnog stresa. DHA doprinosi održavanju normalne funkcije mozga i vida (koristan učinak se postiže dnevnim unosom od 250 mg DHA). EPA i DHA doprinose normalnoj funkciji srca (koristan učinak se postiže dnevnim unosom od 250 mg EPA i DHA). Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
       ],
@@ -306,19 +312,17 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/forte-omega-3.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-forte-omega-3-112-kapsula/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-forte-omega-3-112-kapsula/"
     },
     {
       "slug": "omegacore",
-      "name": "Möller's OMEGACORE",
-      "cardName": "OMEGACORE",
+      "name": "Möller's OMEGACORE, dodatak ishrani",
+      "cardName": "Möller's OMEGACORE",
       "flavor": "kapsule",
       "line": "kapsule",
       "accent": "#2A8C9C",
-      "package": "60 kapsula",
-      "shortDescription": "Koncentrovano riblje ulje u kapsulama, za odrasle i decu stariju od 11 godina.",
-      "description": "**Möller’s OMEGACORE** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina: eikozapentaenska kiselina** - EPA i dokozaheksaenska kiselina - **DHA**.",
+      "package": "60 kom.",
+      "description": "**Möller's OMEGACORE** je dodatak ishrani koji **predstavlja izvor omega-3 masnih kiselina: eikozapentaenska kiselina** - EPA i dokozaheksaenska kiselina - **DHA**.",
       "healthInfo": [
         "DHA i EPA doprinose održavanju normalnog krvnog pritiska (koristan efekat se postiže dnevnim unosom 3 g DHA i EPA). DHA i EPA doprinose održavanju normalnog nivoa triglicerida u krvi (koristan efekat se postiže dnevnim unosom 2 g DHA i EPA). Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
       ],
@@ -339,19 +343,17 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara.",
       "image": "assets/img/products/omegacore.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-omegacore/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-omegacore/"
     },
     {
       "slug": "total",
-      "name": "Möller's Total",
-      "cardName": "Total",
+      "name": "Möller's Total, dodatak ishrani",
+      "cardName": "Möller's Total",
       "flavor": "kapsule + tablete",
       "line": "kapsule",
       "accent": "#4CAF50",
-      "package": "14 kapsula + 14 tableta",
-      "shortDescription": "Dva proizvoda u jednom pakovanju: kapsule sa ribljim uljem i tablete sa vitaminima, mineralima i biljnim ekstraktima.",
-      "description": "**Möller’s Total** je dodatak ishrani koji u istom pakovanju **sadrži dva proizvoda: kapsule na bazi ribljeg ulja sa omega-3 masnim kiselinama, i tablete sa vitaminima, mineralima i biljnim ekstraktima**.",
+      "package": "14+14 kom.",
+      "description": "**Möller's Total** je dodatak ishrani koji u istom pakovanju **sadrži dva proizvoda: kapsule na bazi ribljeg ulja sa omega-3 masnim kiselinama, i tablete sa vitaminima, mineralima i biljnim ekstraktima**.",
       "healthInfo": [
         "DHA doprinosi održavanju normalne funkcije mozga i vida. EPA i DHA doprinose normalnoj funkciji srca. Koristan efekat se postiže dnevnim unosom od 250 mg DHA. Koristan efekat se postiže dnevnim unosom od 250 mg EPA i DHA. Gvožđe, folna kiselina, i magnezijum doprinose smanjenju umora i iscrpljenosti. Vitamini A, D i C doprinose normalnoj funkciji imunog sistema. Vitamin E doprinosi zaštiti ćelija od oksidativnog stresa.",
         "Ne sme se prekoračiti ukupni dodatni dnevni unos od 5 g EPA i DHA."
@@ -403,7 +405,6 @@
       ],
       "warnings": "Preporučena dnevna doza se ne sme prekoračiti. Dodaci ishrani se ne mogu koristiti kao zamena za raznovrsnu i uravnoteženu ishranu i zdrav način života. Proizvod nije namenjen osobama mlađim od 18 godina, osobama preosetljivim na ribu ili na bilo koji sastojak proizvoda, kao ni osobama sa hemofilijom. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara.",
       "image": "assets/img/products/total.png",
-      "shopUrl": "https://focusimcshop.rs/proizvod/mollers-total/",
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-total/"
     }
   ]

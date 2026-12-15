@@ -13,8 +13,8 @@ Posle svake izmene proizvoda, šablona ili zajedničkih delova (header, footer..
 Skript:
 1. pravi 10 stranica u `proizvodi/` iz `data/products.json` + `proizvodi/_sablon.html`,
 2. ubacuje header, footer, GTM i cookie baner iz `partials/` u sve stranice,
-3. svim "Naruči" linkovima dodaje UTM parametre,
-4. upozori te ako nađe dugu crtu ("–" ili "—") ili link ka shopu bez UTM-a.
+3. pod svaki proizvod i u sekciju "Gde kupiti" na početnoj ubacuje listu prodavnica iz `data/products.json` (`stores`),
+4. upozori te ako nađe dugu crtu ("–" ili "—") ili nepopunjenu oznaku.
 
 Ako se na kraju pojavi "Provere prosle bez upozorenja", sve je u redu.
 
@@ -48,9 +48,12 @@ Delovi stranice između `<!-- START: ime -->` i `<!-- END: ime -->` se **prepisu
 
 ### Dodaš proizvod
 1. Snimi sliku u `assets/img/products/<slug>.png` (vidi "Slike" dole).
-2. U `data/products.json` kopiraj ceo blok postojećeg proizvoda iz iste linije i izmeni sva polja. `slug` mora biti jedinstven (mala slova, crtice, bez č/ć/š).
-3. `shopUrl` = tačan link proizvoda na focusimcshop.rs (bez UTM-a, build ga dodaje sam).
-4. Pokreni `tools/build.bat`. Nova stranica se pojavljuje u `proizvodi/`, kartica na stranici Proizvodi i u svojoj liniji, a adresa u `sitemap.xml`.
+2. U `data/products.json` kopiraj ceo blok postojećeg proizvoda iz iste linije i izmeni sva polja. `slug` mora biti jedinstven (mala slova, crtice, bez č/ć/š). `flavorName` = ukus u nominativu (npr. "jabuka"), ide na karticu linije na početnoj.
+3. Pokreni `tools/build.bat`.
+
+### Izmeniš listu prodavnica ("Gde kupiti")
+1. U `data/products.json` izmeni listu `stores` (svaka stavka ima `name` i `url`). Redosled u listi je redosled na sajtu.
+2. Pokreni `tools/build.bat`. Lista se menja ispod svih 10 proizvoda i na početnoj. Nova stranica se pojavljuje u `proizvodi/`, kartica na stranici Proizvodi i u svojoj liniji, a adresa u `sitemap.xml`.
 
 ### Ukloniš proizvod
 1. Obriši njegov blok iz `data/products.json`.
@@ -70,7 +73,7 @@ Otvori `.html` fajl i izmeni tekst. Komentari govore koji tekst je doslovno sa f
 U `<head>` svake stranice, uvek istim redosledom: `title`, `description`, `canonical`, `og:*`, `twitter:*`. Title do ~60 znakova, description do ~155. Za stranice proizvoda: polja `metaTitle` i `metaDescription` u `products.json` (ako ne postoje, build ih pravi sam).
 
 ### Promeniš boju ili font
-Na vrhu `assets/css/style.css`, blok "1. DESIGN TOKENI". Na primer `--color-aurora` je boja dugmeta "Naruči".
+Na vrhu `assets/css/style.css`, blok "1. DESIGN TOKENI". Na primer `--color-aurora` je boja glavnog dugmeta.
 
 ### Upišeš GTM ID
 U `partials/gtm-head.html` zameni `GTM-XXXXXXX` pravim ID-jem. U `partials/gtm-body.html` takođe, i ukloni komentar oko `<noscript>`. Pokreni build.
@@ -89,7 +92,7 @@ U `partials/gtm-head.html` zameni `GTM-XXXXXXX` pravim ID-jem. U `partials/gtm-b
 
 | Događaj | Kada | Podaci |
 |---|---|---|
-| `naruci_klik` | klik na "Naruči" | `product_name`, `product_line`, `link_url` |
+| `prodavnica_klik` | klik na prodavnicu ("Gde kupiti") | `store_name`, `product_name` (`opste` na početnoj), `link_url` |
 | `social_klik` | klik na Facebook/Instagram | `network`, `link_url` |
 | `kontakt_klik` | klik na telefon/email | `contact_type`, `link_url` |
 | `consent_update` | izbor u cookie baneru | `consent_statistics`, `consent_marketing` |
@@ -99,7 +102,7 @@ Consent Mode v2: sve je podrazumevano `denied` dok korisnik ne prihvati.
 ## Check lista pre objave izmene
 
 - [ ] Pokrenut `tools/build.bat` bez upozorenja
-- [ ] "Naruči" vodi na tačan proizvod na focusimcshop.rs i otvara se u novom tabu
+- [ ] Linkovi prodavnica se otvaraju u novom tabu i prikazuju Möller's proizvode
 - [ ] Nema dugih crta ("–", "—") u tekstu
 - [ ] Mobilni prikaz proveren (F12 u browseru, ikonica telefona)
 - [ ] Nema novog teksta sa zdravstvenim tvrdnjama koji nije sa focusimcshop.rs
@@ -111,7 +114,7 @@ Consent Mode v2: sve je podrazumevano `denied` dok korisnik ne prihvati.
 1. Kopiraj `blog/_sablon.html` u `blog/<slug-clanka>.html`.
 2. Prati uputstvo na vrhu šablona: zameni sve u `[UGLASTIM ZAGRADAMA]`, a komentar sa uputstvom obriši.
 3. Slika: `assets/img/blog/<slug-clanka>.jpg`, poželjno 1200 x 560 px.
-4. U `blog.html` kopiraj jedan blok kartice (`<div class="col-md-6 col-lg-4">...</div>`) na vrh liste i izmeni link, sliku, datum, naslov i uvod.
+4. U `blog.html` kopiraj jedan blok kartice (`<div class="col-md-6 col-lg-4">...</div>`) na vrh liste i izmeni link, sliku, naslov i uvod (datumi se ne prikazuju).
 5. Ako je među 3 najnovija, zameni i karticu na početnoj (`index.html`, sekcija "BLOG").
 6. Pokreni `tools/build.bat`.
 
@@ -129,7 +132,7 @@ Consent Mode v2: sve je podrazumevano `denied` dok korisnik ne prihvati.
 Gotovi blokovi koje build popunjava (stavi ih u stranicu i pokreni build):
 - `<!-- START: products-ulje --><!-- END: products-ulje -->` kartice jedne linije (`products-jelly-fish`, `products-kapsule`)
 - `<!-- START: products-grid --><!-- END: products-grid -->` svi proizvodi
-- Opšti "Naruči" link: `<a class="btn-brand" href="" data-shop="pozicija" target="_blank" rel="noopener" data-track="naruci">Naruči</a>`. Build upisuje adresu Möller's kategorije sa UTM-om (`utm_content=pozicija`).
+- `<!-- START: stores --><!-- END: stores -->` lista prodavnica (male oznake sa linkovima)
 
 ## Objava na hosting (cPanel / FTP)
 

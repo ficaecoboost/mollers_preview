@@ -1,12 +1,11 @@
 /* ==========================================================================
    Möller's Srbija - main.js
-   Sav sadržaj (proizvodi, linkovi, UTM) se pravi unapred skriptom
+   Sav sadržaj (proizvodi, linkovi, prodavnice) se pravi unapred skriptom
    tools/build.ps1, pa ovaj fajl radi samo ponašanje stranice:
    1. Header (senka pri skrolu) i mobilni meni
    2. Aktivna stavka menija
    3. Animacije pri skrolu (reveal) i blagi parallax
    4. Filter proizvoda (proizvodi.html)
-   5. Lepljivo dugme "Naruči" na mobilnom (stranica proizvoda)
    6. Merenje klikova (dataLayer)
    7. Cookie saglasnost (Consent Mode v2)
    8. Hero: naslov reč po reč + nalet vetra i magle pri učitavanju
@@ -126,20 +125,9 @@
     applyFilter(valid ? hash : 'sve');
   }
 
-  /* 5. LEPLJIVO DUGME "NARUČI" (MOBILNI) ---------------------------------- */
-  var stickyOrder = document.querySelector('.sticky-order');
-  var mainOrder = document.querySelector('.order-box');
-  if (stickyOrder && mainOrder && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      var box = entries[0];
-      // Prikaži kad je glavno dugme iznad ekrana (korisnik je skrolovao ispod njega)
-      stickyOrder.classList.toggle('is-visible', !box.isIntersecting && box.boundingClientRect.top < 0);
-    }).observe(mainOrder);
-  }
-
   /* 6. MERENJE KLIKOVA (dataLayer) -----------------------------------------
      Linkovi imaju data-track atribut:
-     - data-track="naruci"  + data-product-name + data-product-line  -> event: naruci_klik
+     - data-track="prodavnica" + data-store (+ data-product-name)   -> event: prodavnica_klik
      - data-track="social"  + data-network                           -> event: social_klik
      - data-track="kontakt" + data-contact-type (telefon / email)     -> event: kontakt_klik */
   document.addEventListener('click', function (e) {
@@ -147,11 +135,11 @@
     if (!link) return;
     var type = link.getAttribute('data-track');
     var url = link.href || '';
-    if (type === 'naruci') {
+    if (type === 'prodavnica') {
       window.dataLayer.push({
-        event: 'naruci_klik',
+        event: 'prodavnica_klik',
+        store_name: link.getAttribute('data-store'),
         product_name: link.getAttribute('data-product-name') || 'opste',
-        product_line: link.getAttribute('data-product-line') || 'sve',
         link_url: url
       });
     } else if (type === 'social') {

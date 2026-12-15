@@ -2,7 +2,7 @@
 <!--
   ŠABLON BLOG ČLANKA - kako dodati novi članak:
   1. Kopiraj ovaj fajl u blog/<slug-clanka>.html (mala slova, crtice, bez č/ć/š).
-  2. Zameni sve što je u [UGLASTIM ZAGRADAMA] (title, description, datum, tekst...).
+  2. Zameni sve što je u [UGLASTIM ZAGRADAMA] (title, description, tekst...).
   3. Sliku snimi u assets/img/blog/<slug-clanka>.jpg (vidi README, deo "Slike").
   4. Ako je članak preuzet sa focusimcshop.rs: canonical = adresa originala. Ako je nov: canonical = https://www.mollers.co.rs/blog/<slug>.html
   5. Dodaj karticu članka na vrh liste u blog.html (i na početnu, ako je među 3 najnovija).
@@ -45,7 +45,6 @@
         "headline": "[NASLOV ČLANKA]",
         "description": "[KRATAK OPIS]",
         "image": "https://www.mollers.co.rs/assets/img/blog/[SLUG].jpg",
-        "datePublished": "[GGGG-MM-DD]",
         "inLanguage": "sr-Latn",
         "author": { "@type": "Organization", "name": "Möller's Srbija" },
         "publisher": { "@type": "Organization", "name": "Möller's Srbija", "logo": { "@type": "ImageObject", "url": "https://www.mollers.co.rs/assets/img/logo-mollers.svg" } },
@@ -83,7 +82,6 @@
         </nav>
         <span class="eyebrow">Blog</span>
         <h1 style="max-width: 860px;">[NASLOV ČLANKA]</h1>
-        <div class="article-meta"><time datetime="[GGGG-MM-DD]">[D. mesec GGGG.]</time></div>
       </div>
     </section>
 
@@ -99,7 +97,6 @@
           <p>[PASUS]</p>
         </article>
         <!-- Samo za članke preuzete sa focusimcshop.rs: -->
-        <p class="source-note">Članak je originalno objavljen na <a href="[https://focusimcshop.rs/ORIGINAL/]" target="_blank" rel="noopener">focusimcshop.rs</a>.</p>
       </div>
     </section>
 

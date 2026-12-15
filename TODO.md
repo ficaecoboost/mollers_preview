@@ -1,6 +1,6 @@
 # TODO - mollers.co.rs
 
-Stanje: 26.10.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispod.
+Stanje: 15.12.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispod.
 
 ## 1. Otvoreno za tim / klijenta
 
@@ -12,7 +12,10 @@ Stanje: 26.10.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispo
   - Blog "5 razloga...": deo o depresiji i trudnoći
   - Blog "Kako pripremiti kožu za sunce?": "može poboljšati elastičnost kože", "fotoprotektivni efekat"
   - Blog "Koji su najbolji izvori...": "smanjuju rizik za nastanak aritmija..."
-- [ ] **FORTE Omega-3** ima dva pakovanja na shopu (112 i 30 kapsula). "Naruči" vodi na stranicu 112 kapsula, gde se bira pakovanje. OK?
+- [ ] **FORTE Omega-3**: oznaka je "112/30 kom." (po komentaru klijenta). Čeka se slika kutije od 30 kapsula.
+- [ ] **Prodavnice ("Gde kupiti")**: ista lista od 11 prodavnica stoji ispod svih 10 proizvoda. Proveriti sa klijentom da li svaka prodavnica ima svaki proizvod. Linkove za Lilly, BENU i Dr.Max ručno otvoriti u browseru (blokiraju automatsku proveru).
+- [ ] **Tab "Kapsule i tablete"** na stranici Proizvodi: klijent je napisao "Total su kapsule + tablete, dodaj i taj tab". Sada je jedan tab za sve kapsule i Total. Potvrditi da nije mislila na poseban tab samo za Total.
+- [ ] **Predlozi za komentar** (poslati 15.12.2026): pravna dokumenta (Politika privatnosti i kolačića, Opšti uslovi) i oznake (#) i filter na blogu, kao na mollers.hr/saznajte-vise.
 - [ ] **Stari sajt ima stranicu "Uslovi korišćenja"**, a novi nema (preusmerena je na politiku privatnosti). Treba li nam ta stranica?
 - [ ] **Stari sajt odaje putanje servera.** Adrese na trenutnom mollers.co.rs ispisuju PHP greške sa putanjom `/home/mollersc/public_html/_go.php`. Rešava se objavom novog sajta. Do tada bi bilo dobro da administrator isključi prikaz grešaka.
 - [ ] **Blog canonical** trenutno vodi ka focusimcshop.rs (dogovoreno). Ako se kasnije promeni: izmeniti `<link rel="canonical">` u 5 fajlova u `blog/`, pa pokrenuti build (članci tada sami ulaze u sitemap).
@@ -34,17 +37,16 @@ Stanje: 26.10.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispo
 
 Bez zdravstvenih i nutritivnih tvrdnji. Sav ostali tekst je sa focusimcshop.rs.
 
-- **Početna:** "Iz Norveške, od 1854.", oznake "1854. godina osnivanja / Norveška zemlja porekla / 3 linije ulje, ribice, kapsule", "Pogledaj proizvode", "Tri linije, jedna tradicija", "Izaberite oblik koji vašoj porodici najviše odgovara.", "Pronađite svoj Möller's", "Svi Möller's proizvodi se poručuju na focusimcshop.rs, webshopu distributera Focus IMC.", "Saznajte više o omega-3 i vitaminima"
-- **Linije** (`products.json` -> `lines[].intro`): "Prepoznatljiva zelena boca. Möller's ulje jetre bakalara iz Norveške, u tri ukusa." / "Möller's omega-3 u obliku gumenih ribica, u četiri ukusa." / "FORTE Omega-3, OMEGACORE i Total. Möller's u obliku kapsula."
-- **Proizvodi:** `shortDescription` za svaki proizvod (uvod na stranici proizvoda), "Iz iste linije", "Detaljnije"
-- **Stranica Proizvodi:** "Möller's ponuda", "Ulje jetre bakalara, Jelly Fish gumene ribice i kapsule. Izaberite proizvod i poručite ga na focusimcshop.rs."
+- **Početna:** "Iz Norveške, od 1854.", oznake "1854. godina osnivanja / Norveška zemlja porekla / 3 linije ulje, ribice, kapsule", "Pogledaj proizvode", "Tri linije, jedna tradicija", "Izaberite oblik koji vašoj porodici najviše odgovara.", "Gde kupiti", "Pronađite svoj Möller's", "Möller's proizvodi su dostupni u apotekama, drogerijama i online prodavnicama.", "Saznajte više o omega-3 i vitaminima"
+- **Linije** (`products.json` -> `lines[].intro`): "Prepoznatljiva zelena boca. Möller's ulje jetre bakalara iz Norveške, u tri ukusa." / "Möller's omega-3 u obliku gumenih ribica, u četiri ukusa." / "Möller's FORTE Omega-3, Möller's OMEGACORE i Möller's Total, u obliku kapsula i tableta."
+- **Proizvodi:** "Iz iste linije", "Detaljnije", "Gde kupiti" i nazivi prodavnica na oznakama
+- **Stranica Proizvodi:** "Möller's ponuda" (uvodni tekst je od klijenta, komentari 05.11.2026)
 - **Omega-3:** nadnaslovi "ALA, EPA i DHA", "Omega-3 i zdravlje"
 - **Vitamini:** naslov "Zdrave navike za ceo život" (fraza sa početne strane focusimcshop.rs/mollers)
 - **Möller's priča:** "Möller's kroz vreme"
 - **Kontakt:** "Pozovite nas ili nam pišite i odgovorićemo vam u najkraćem roku." (na izvoru: "Popunite formu ili nas pozovite...", ali ovaj sajt nema formu), "Pratite Möller's Srbija", "Möller's Srbija je na Facebooku i Instagramu."
-- **Blog:** "Članak je originalno objavljen na focusimcshop.rs."
 - **404:** "Stranica nije pronađena", "Stranica koju tražite ne postoji ili je premeštena."
-- **Footer:** "Möller's proizvodi se poručuju na focusimcshop.rs", "© Möller's Srbija. Distributer: Focus IMC d.o.o."
+- **Footer:** "© Möller's Srbija. Distributer: Focus IMC d.o.o."
 - **Cookie baner:** ceo tekst (uskladiti sa politikom kolačića kad stigne)
 - **SEO:** svi `<title>` i `meta description`
 
@@ -56,4 +58,19 @@ Bez zdravstvenih i nutritivnih tvrdnji. Sav ostali tekst je sa focusimcshop.rs.
 - [x] Greške u kucanju u izvornim tekstovima ispravljene ("prepodučuje", "vitaminaD", "Omega-3ulje", "baklara", "elovanje", "sunčenovoj", "ulje ulje", "salizorida", "Moller's" -> "Möller's" i dr.)
 - [x] Duge crte ("–") iz izvornih tekstova pretvorene u obične crtice ("-")
 - [x] Blog: preneto 5 Möller's članaka. Članci drugih brendova sa blog liste shopa nisu preneti. U Möller's člancima nema drugih brendova.
+- [x] Komentari klijenta (PDF "Mollers website komentari", 05.11.2026), deo koji ne čeka odgovor:
+  - zvanični nazivi proizvoda: pun naziv u naslovu stranice, skraćeni (regulatorni) na kartici; svuda "Möller's" (umlaut + ravan apostrof)
+  - kategorije po obliku: Ulje / Gumene ribice / Kapsule i tablete (Total je u "Kapsule i tablete")
+  - novi uvodni tekst na stranici Proizvodi
+  - obrisan kratak uvod (`shortDescription`) na svih 10 stranica proizvoda
+  - FORTE: oznaka "112 ili 30 kapsula" (dok ne stigne slika kutije od 30 kapsula)
+  - blog: uklonjeni datumi i napomena o izvoru (canonical ka focusimcshop.rs ostaje)
+  - otvorena pitanja za klijenta: `otvorena-pitanja-mollers.txt`
+- [x] Komentari klijenta (isti PDF, deo od 15.12.2026):
+  - uklonjeno svako "Naruči" (header, hero, početna, stranice proizvoda, kartice, Kontakt, Möller's priča, lepljivo dugme na mobilnom) i svaki tekst koji pominje samo focusimcshop.rs (footer, početna, meta opisi)
+  - ispod svakog proizvoda i na početnoj (sekcija "Gde kupiti") lista od 11 prodavnica kao male zaobljene oznake, redosled kao u komentarima klijenta; merenje klikova: `prodavnica_klik`
+  - na Möller's priči "Naruči" zamenjeno sa "Pogledaj proizvode"; na početnoj "Pogledaj proizvode" je sada glavno dugme
+  - kartice linija na početnoj: ukusi u nominativu (jabuka, tutti-frutti, limun / kola, jagoda, narandža, marakuja)
+  - kapsule: oznake "112/30 kom.", "60 kom.", "14+14 kom." uz "kapsule" / "kapsule + tablete"
+  - schema.org `url` proizvoda vodi na stranicu proizvoda (ranije focusimcshop.rs); polje `shopUrl` uklonjeno (bilo je isto kao `sourceUrl`)
 - [x] Redirekcije: stari sajt popisan preko Wayback Machine arhive (55 adresa), vidi `redirect-map.csv` i `.htaccess`. Stara vest o brendu LITOZIN i ostale vesti vode na Blog.
