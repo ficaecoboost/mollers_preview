@@ -74,4 +74,5 @@ Bez zdravstvenih i nutritivnih tvrdnji. Sav ostali tekst je sa focusimcshop.rs.
 - [x] Redirekcije: stari sajt popisan preko Wayback Machine arhive (55 adresa), vidi `redirect-map.csv` i `.htaccess`. Stara vest o brendu LITOZIN i ostale vesti vode na Blog.
 - [x] 16.12.2026:
   - blog: 5 naslovnih slika zamenjeno fotografijama iz paketa "Heritage photos" (1200x563 px, isti nazivi fajlova, novi alt tekstovi). Neiskorišćene: ORKLA_bildepakke_full_5, 6, 10, 13 i 14.
-  - FORTE Omega-3: slika kutije od 30 kapsula (`forte-omega-3-30.png`, nova slika na istoj zelenoj podlozi kao ostale kapsule) i dugmad "112 kapsula" / "30 kapsula" ispod slike koja menjaju sliku. Pakovanja se upisuju u polje `packs` u `products.json`; isto radi za svaki proizvod.
+  - FORTE Omega-3: slika kutije od 30 kapsula (`forte-omega-3-30.png`, nova slika na istoj zelenoj podlozi kao ostale kapsule) i dugmad "112 kapsula" / "30 kapsula" koja menjaju sliku, ispod naziva proizvoda (na mestu oznake "112/30 kom."). Pakovanja se upisuju u polje `packs` u `products.json`; isto radi za svaki proizvod.
+  - blog članci: fotografija je pozadina preko celog ekrana, naslov stoji na njoj, a tekst u beloj kartici se skroluje preko slike, koja se pomera sporije i blago udaljava (`.article-stage`, `data-scroll-bg`). Pozadine: `<ime>-bg.jpg` (1920x1280) i `<ime>-bg-m.jpg` (1080x1920, telefon).

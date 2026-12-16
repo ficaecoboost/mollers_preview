@@ -712,8 +712,8 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
 .filter-btn[aria-pressed="true"],
 .pack-btn[aria-pressed="true"] { background: var(--color-forest); color: var(--color-white); border-color: var(--color-forest); }
 
-/* Izbor pakovanja ispod slike proizvoda (polje packs u products.json, npr. FORTE 112 / 30 kapsula) */
-.pack-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: var(--space-md); }
+/* Izbor pakovanja na stranici proizvoda, ispod naziva (polje packs u products.json, npr. FORTE 112 / 30 kapsula) */
+.pack-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--space-md); }
 .product-grid-item.is-hidden { display: none; }
 
 /* Blog kartica */
@@ -896,7 +896,10 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
 .breadcrumb-item.active { color: var(--color-forest); }
 .page-hero .breadcrumb a,
 .page-hero .breadcrumb-item.active,
-.page-hero .breadcrumb-item + .breadcrumb-item::before { color: var(--color-text-on-dark-muted); }
+.page-hero .breadcrumb-item + .breadcrumb-item::before,
+.article-hero .breadcrumb a,
+.article-hero .breadcrumb-item.active,
+.article-hero .breadcrumb-item + .breadcrumb-item::before { color: var(--color-text-on-dark-muted); }
 
 /* Raspored: telefon = slika, podaci, "Gde kupiti" na kraju; desktop = levo slika i "Gde kupiti", desno podaci */
 .product-layout { display: grid; gap: 3rem; }
@@ -1228,16 +1231,61 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
 
 /* Blog članak */
 .article-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; color: var(--color-text-on-dark-muted); font-size: var(--fs-small); }
-.article-cover {
-  position: relative;
-  margin-top: calc(-1 * var(--space-xl));
-  border-radius: var(--radius-lg);
+/* Fotografija je pozadina celog članka: .article-bg je lepljiv (sticky) i visok kao ekran,
+   naslov stoji na slici, a bela kartica sa tekstom se skroluje preko nje.
+   main.js (deo 3, data-scroll-bg) pomera sliku sporije od teksta i blago je udaljava. */
+.article-stage { position: relative; isolation: isolate; background: var(--color-night); }
+.article-bg {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 433 / 203;
-  background: var(--color-ice);
 }
-.article-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.article-bg img {
+  display: block;
+  width: 100%;
+  height: 120%;            /* 20% rezerve za pomeranje pri skrolu */
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.article-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 31, 25, 0.6) 0%, rgba(11, 31, 25, 0) 28%, rgba(11, 31, 25, 0.1) 48%, rgba(11, 31, 25, 0.88) 100%),
+    linear-gradient(90deg, rgba(11, 31, 25, 0.5) 0%, rgba(11, 31, 25, 0) 70%);
+}
+@media (max-width: 767.98px) {
+  /* Na telefonu naslov i putanja zauzimaju donju polovinu slike: tamni prelaz počinje ranije */
+  .article-bg::after {
+    background: linear-gradient(180deg, rgba(11, 31, 25, 0.55) 0%, rgba(11, 31, 25, 0) 22%, rgba(11, 31, 25, 0.55) 52%, rgba(11, 31, 25, 0.92) 100%);
+  }
+}
+.article-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 7rem);
+  min-height: calc(100svh - 7rem);  /* vrh kartice sa tekstom se vidi na dnu prvog ekrana */
+  padding: calc(var(--header-height) + var(--space-lg)) 0 var(--space-xl);
+  color: var(--color-text-on-dark);
+}
+.article-hero h1 { max-width: 860px; margin: 0; font-size: var(--fs-h1); font-weight: 700; }
+.article-hero .eyebrow { color: var(--color-aurora); }
+.article-body { padding-bottom: var(--space-xl); }
+.article-panel.prose {
+  max-width: 880px;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.article-panel.prose > :last-child { margin-bottom: 0; }
 .prose { max-width: 720px; margin: 0 auto; font-size: 1.08rem; line-height: 1.8; }
 .prose p { margin-bottom: 1.3em; }
 .prose h2 { font-size: clamp(1.35rem, 1vw + 1rem, 1.7rem); color: var(--color-forest); margin: 2em 0 0.7em; }
@@ -1390,5 +1438,6 @@ body[data-header="solid"] .site-header { background: rgba(33, 69, 58, 0.94); }
   .js .reveal { opacity: 1; transform: none; }
   .aurora { animation: none; }
   .heritage-media img,
-  .product-image-frame img { transform: none !important; }
+  .product-image-frame img,
+  .article-bg img { transform: none !important; }
 }

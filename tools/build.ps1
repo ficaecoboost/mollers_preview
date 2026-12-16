@@ -206,10 +206,10 @@ foreach ($p in $products) {
 
   $usage = '<ul class="usage-list">' + ((@($p.usage) | ForEach-Object { '<li>' + (Format-Text $_) + '</li>' }) -join '') + '</ul>'
 
-  # Više pakovanja (polje packs, npr. FORTE 112 / 30 kapsula): dugmad ispod slike menjaju sliku (main.js, deo 5).
-  # Prvo pakovanje je slika koja se prikazuje kad se stranica otvori.
+  # Pakovanje i ukus ispod naziva. Više pakovanja (polje packs, npr. FORTE 112 / 30 kapsula): na tom mestu su
+  # dugmad koja menjaju sliku (main.js, deo 5). Prvo pakovanje je slika koja se prikazuje kad se stranica otvori.
   $imageAlt = ConvertTo-HtmlText "$($p.name), pakovanje $packageLabel"
-  $packSwitch = ''
+  $productMeta = "<div class=`"product-meta`">`n                <span>$(ConvertTo-HtmlText $p.package)</span>`n                <span>$(ConvertTo-HtmlText $p.flavor)</span>`n              </div>"
   if ($p.packs) {
     $imageAlt = ConvertTo-HtmlText "$($p.name), pakovanje $(@($p.packs)[0].label)"
     $i = 0
@@ -219,7 +219,7 @@ foreach ($p in $products) {
       $alt = ConvertTo-HtmlText "$($p.name), pakovanje $($_.label)"
       "                <button type=`"button`" class=`"pack-btn`" aria-pressed=`"$pressed`" data-pack-src=`"{{ROOT}}$($_.image)`" data-pack-alt=`"$alt`">$(ConvertTo-HtmlText $_.label)</button>"
     }) -join "`n"
-    $packSwitch = "`n              <div class=`"pack-switch`" role=`"group`" aria-label=`"Pakovanje`">`n$packButtons`n              </div>"
+    $productMeta = "<div class=`"pack-switch`" role=`"group`" aria-label=`"Pakovanje`">`n$packButtons`n              </div>"
   }
 
   $tokens = [ordered]@{
@@ -232,8 +232,7 @@ foreach ($p in $products) {
     '{{LINE_ID}}'           = $p.line
     '{{LINE_LABEL}}'        = ConvertTo-HtmlText $line.label
     '{{NAME}}'              = ConvertTo-HtmlText $p.name
-    '{{PACKAGE}}'           = ConvertTo-HtmlText $p.package
-    '{{FLAVOR}}'            = ConvertTo-HtmlText $p.flavor
+    '{{PRODUCT_META}}'      = $productMeta
     '{{DESCRIPTION}}'       = Format-Text $p.description
     '{{HEALTH_INFO}}'       = New-ParagraphsHtml $p.healthInfo
     '{{INGREDIENTS}}'       = New-ParagraphsHtml $p.ingredients
@@ -242,7 +241,6 @@ foreach ($p in $products) {
     '{{WARNINGS}}'          = Format-Text $p.warnings
     '{{IMAGE}}'             = $p.image
     '{{IMAGE_ALT}}'         = $imageAlt
-    '{{PACK_SWITCH}}'       = $packSwitch
     '{{STORES}}'            = New-StoreList (ConvertTo-HtmlText $p.name)
   }
 

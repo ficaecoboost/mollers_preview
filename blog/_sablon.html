@@ -3,7 +3,8 @@
   ŠABLON BLOG ČLANKA - kako dodati novi članak:
   1. Kopiraj ovaj fajl u blog/<slug-clanka>.html (mala slova, crtice, bez č/ć/š).
   2. Zameni sve što je u [UGLASTIM ZAGRADAMA] (title, description, tekst...).
-  3. Sliku snimi u assets/img/blog/<slug-clanka>.jpg (vidi README, deo "Slike").
+  3. Slike snimi u assets/img/blog/ (vidi README, deo "Blog"): <slug-clanka>.jpg za karticu (1200x563),
+     <slug-clanka>-bg.jpg za pozadinu članka (1920x1280) i <slug-clanka>-bg-m.jpg za telefon (1080x1920).
   4. Ako je članak preuzet sa focusimcshop.rs: canonical = adresa originala. Ako je nov: canonical = https://www.mollers.co.rs/blog/<slug>.html
   5. Dodaj karticu članka na vrh liste u blog.html (i na početnu, ako je među 3 najnovija).
   6. Pokreni tools/build.bat (ubacuje header/footer, ažurira sitemap).
@@ -70,35 +71,42 @@
   <!-- END: header -->
 
   <main id="main">
-    <section class="page-hero">
-      <div class="aurora" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="breadcrumb-nav" aria-label="Putanja">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../index.html">Početna</a></li>
-            <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
-            <li class="breadcrumb-item active" aria-current="page">[NASLOV ČLANKA]</li>
-          </ol>
-        </nav>
-        <span class="eyebrow">Blog</span>
-        <h1 style="max-width: 860px;">[NASLOV ČLANKA]</h1>
+    <!-- Fotografija je pozadina članka: tekst se skroluje preko nje, a ona se pomera sporije
+         (style.css: .article-stage; main.js, deo 3: data-scroll-bg). Slike: <ime>-bg.jpg 1920x1280, <ime>-bg-m.jpg 1080x1920 (telefon). -->
+    <div class="article-stage">
+      <div class="article-bg">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="../assets/img/blog/[SLUG]-bg-m.jpg">
+          <img src="../assets/img/blog/[SLUG]-bg.jpg" alt="[OPIS SLIKE]" width="1920" height="1280" fetchpriority="high" data-scroll-bg>
+        </picture>
       </div>
-    </section>
 
-    <section class="section pt-0">
-      <div class="container">
-        <div class="article-cover mx-auto" style="max-width: 920px;">
-          <img src="../assets/img/blog/[SLUG].jpg" alt="[OPIS SLIKE]" width="433" height="203">
+      <section class="article-hero">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Putanja">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="../index.html">Početna</a></li>
+              <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
+              <li class="breadcrumb-item active" aria-current="page">[NASLOV ČLANKA]</li>
+            </ol>
+          </nav>
+          <span class="eyebrow">Blog</span>
+          <h1>[NASLOV ČLANKA]</h1>
         </div>
-        <article class="prose mt-5">
+      </section>
+
+      <div class="article-body">
+        <div class="container">
+          <article class="article-panel prose">
           <!-- TEKST ČLANKA: pasusi u <p>, podnaslovi u <h2>, linkovi ka našim stranicama sa ../ -->
           <p>[PRVI PASUS]</p>
           <h2>[PODNASLOV]</h2>
           <p>[PASUS]</p>
-        </article>
-        <!-- Samo za članke preuzete sa focusimcshop.rs: -->
+          </article>
+          <!-- Samo za članke preuzete sa focusimcshop.rs: -->
+        </div>
       </div>
-    </section>
+    </div>
 
     <section class="section section-ice" aria-labelledby="article-products-title">
       <div class="container">

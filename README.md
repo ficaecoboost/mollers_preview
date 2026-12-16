@@ -115,7 +115,11 @@ Consent Mode v2: sve je podrazumevano `denied` dok korisnik ne prihvati.
 ### Dodaš članak
 1. Kopiraj `blog/_sablon.html` u `blog/<slug-clanka>.html`.
 2. Prati uputstvo na vrhu šablona: zameni sve u `[UGLASTIM ZAGRADAMA]`, a komentar sa uputstvom obriši.
-3. Slika: `assets/img/blog/<slug-clanka>.jpg`, poželjno 1200 x 560 px.
+3. Slike u `assets/img/blog/`, ista fotografija u tri isečka:
+   - `<slug-clanka>.jpg`, 1200 x 563 px: kartica na blogu i početnoj, slika za deljenje (og:image)
+   - `<slug-clanka>-bg.jpg`, 1920 x 1280 px: pozadina članka preko koje se tekst skroluje (desktop)
+   - `<slug-clanka>-bg-m.jpg`, 1080 x 1920 px: ista pozadina za telefon (uspravna)
+   Pozadine mogu biti do ~350 KB (JPG kvalitet 70); naslov stoji na donjem delu slike, preko tamnog prelaza.
 4. U `blog.html` kopiraj jedan blok kartice (`<div class="col-md-6 col-lg-4">...</div>`) na vrh liste i izmeni link, sliku, naslov i uvod (datumi se ne prikazuju).
 5. Ako je među 3 najnovija, zameni i karticu na početnoj (`index.html`, sekcija "BLOG").
 6. Pokreni `tools/build.bat`.

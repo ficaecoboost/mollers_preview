@@ -64,7 +64,7 @@
             <div class="product-gallery reveal">
               <div class="product-image-frame">
                 <img src="{{ROOT}}{{IMAGE}}" alt="{{IMAGE_ALT}}" width="679" height="702" data-parallax="0.04">
-              </div>{{PACK_SWITCH}}
+              </div>
             </div>
           </div>
 
@@ -72,10 +72,8 @@
             <div class="product-info">
               <a class="product-line-chip" href="{{ROOT}}proizvodi.html#{{LINE_ID}}"><span class="dot" aria-hidden="true"></span>{{LINE_LABEL}}</a>
               <h1>{{NAME}}</h1>
-              <div class="product-meta">
-                <span>{{PACKAGE}}</span>
-                <span>{{FLAVOR}}</span>
-              </div>
+              <!-- Pakovanje i ukus. Proizvod sa poljem packs (npr. FORTE) ovde dobija dugmad za izbor pakovanja koja menjaju sliku. -->
+              {{PRODUCT_META}}
 
               <!-- Opis doslovno sa focusimcshop.rs (description) -->
               <p class="product-description">{{DESCRIPTION}}</p>

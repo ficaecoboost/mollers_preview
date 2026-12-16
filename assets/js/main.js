@@ -99,6 +99,29 @@
     updateParallax();
   }
 
+  // Pozadina blog članka (data-scroll-bg, vidi .article-stage u style.css): slika stoji iza teksta i pomera se
+  // sporije od njega. Na prvom ekranu se blago udaljava (zoom 1.08 -> 1), a kroz ceo članak klizi nagore
+  // za 20% rezerve koliko je viša od ekrana.
+  var scrollBg = document.querySelector('[data-scroll-bg]');
+  var bgStage = scrollBg && scrollBg.closest('.article-stage');
+  if (bgStage && !reduceMotion) {
+    var bgTicking = false;
+    var updateScrollBg = function () {
+      var vh = window.innerHeight;
+      var rect = bgStage.getBoundingClientRect();
+      var progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - vh)));
+      var zoom = 1 + 0.08 * (1 - Math.min(1, Math.max(0, -rect.top / vh)));
+      // -16,67% visine slike = 20% visine ekrana (slika je 120% visoka)
+      scrollBg.style.transform = 'translate3d(0,' + (-16.67 * progress).toFixed(2) + '%,0) scale(' + zoom.toFixed(4) + ')';
+      bgTicking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!bgTicking) { window.requestAnimationFrame(updateScrollBg); bgTicking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollBg);
+    updateScrollBg();
+  }
+
   /* 4. FILTER PROIZVODA ----------------------------------------------------
      Dugmad: <button class="filter-btn" data-filter="ulje">
      Kartice: <div class="product-grid-item" data-line="ulje">

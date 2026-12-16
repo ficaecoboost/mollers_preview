@@ -59,7 +59,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <!-- Fontovi se ne "preload"-uju: preload fonta zahteva CORS, a on puca kad se sajt otvori direktno iz foldera (file://) -->
 <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=d6b1aa2b">
+<link rel="stylesheet" href="../assets/css/style.css?v=64654dd5">
 <meta name="theme-color" content="#21453a">
 <script>
   /* Uvodna animacija (kap ulja + logo, 1 s): pri svakom učitavanju (i osvežavanju),
@@ -159,27 +159,33 @@
 <!-- END: header -->
 
   <main id="main">
-    <section class="page-hero">
-      <div class="aurora" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="breadcrumb-nav" aria-label="Putanja">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../index.html">Početna</a></li>
-            <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Zašto nam je važan vitamin A</li>
-          </ol>
-        </nav>
-        <span class="eyebrow">Blog</span>
-        <h1 style="max-width: 860px;">Zašto nam je važan vitamin A</h1>
+    <!-- Fotografija je pozadina članka: tekst se skroluje preko nje, a ona se pomera sporije
+         (style.css: .article-stage; main.js, deo 3: data-scroll-bg). Slike: <ime>-bg.jpg 1920x1280, <ime>-bg-m.jpg 1080x1920 (telefon). -->
+    <div class="article-stage">
+      <div class="article-bg">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="../assets/img/blog/zasto-nam-je-vazan-vitamin-a-bg-m.jpg">
+          <img src="../assets/img/blog/zasto-nam-je-vazan-vitamin-a-bg.jpg" alt="Polarna svetlost iznad snežnih planina u Norveškoj" width="1920" height="1280" fetchpriority="high" data-scroll-bg>
+        </picture>
       </div>
-    </section>
 
-    <section class="section pt-0">
-      <div class="container">
-        <div class="article-cover mx-auto" style="max-width: 920px;">
-          <img src="../assets/img/blog/zasto-nam-je-vazan-vitamin-a.jpg" alt="Polarna svetlost iznad snežnih planina u Norveškoj" width="433" height="203">
+      <section class="article-hero">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Putanja">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="../index.html">Početna</a></li>
+              <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Zašto nam je važan vitamin A</li>
+            </ol>
+          </nav>
+          <span class="eyebrow">Blog</span>
+          <h1>Zašto nam je važan vitamin A</h1>
         </div>
-        <article class="prose mt-5">
+      </section>
+
+      <div class="article-body">
+        <div class="container">
+          <article class="article-panel prose">
           <!-- Tekst doslovno sa https://focusimcshop.rs/zasto-nam-je-vazan-vitamin-a/ (ispravljene samo greške u kucanju) -->
 <p>Vitamin A, iako nije toliko poznat i zastupljen kao neki drugi vitamini (poput vitamina C, na primer), ima nekoliko važnih funkcija u ljudskom organizmu. Ovaj esencijalni vitamin pomaže našem imunom sistemu i doprinosi prirodnoj odbrani tela od bolesti i infekcija. Važan je za proizvodnju i optimalnu funkciju belih krvnih zrnaca. Kako se zna da je uloga leukocita u organizmu izuzetno značajna, jasno je da nedostatak vitamina A može da utiče na slabljenje imuniteta i veću podložnost infekcijama.</p>
 <p><a href="../vitamini.html#vitamin-a">Vitamin A</a> je ključan i za dobar vid i zdravlje očiju. Ishrana siromašna ovim vitaminom može dovesti do problema sa vidom kao i do čestih infektivnih oboljenja. Vitamin A neguje oko na više načina: omogućava proizvodnju tečnosti koja učestvuje u formiranju suznog filma i vlaženju rožnjače, učestvuje u stvaranju vidnog pigmenta (rodopsina) i omogućava prenos signala do centralnog nervnog sistema. Nelečeni nedostatak vitamina A može da dovede i do trajnog slepila.</p>
@@ -187,9 +193,10 @@
 <p>Pored toga, unos vitamina A u adekvatnim količinama je važan za pravilan rast, razvoj i čvrstinu kostiju. Ovde je bitno napomenuti da ni premalo a ni previše ovog vitamina nije dobro za naše kosti. Naime, u oba slučaja dolazi do povećanog rizika od preloma, te se preporučuje unositi ga u optimalnim količinama i to u kombinaciji sa vitaminom D i kalcijumom.</p>
 <p>Dijetarni izvori vitamina A su: mleko, puter, jaja, džigerica, šargarepa, sladak krompir, dinja, bundeva, spanać, maslačak, kupus, peršun, breskva, kajsije, šljive, a najbogatije vitaminom A je <a href="../proizvodi.html#ulje">riblje ulje</a>. Möller's ulje jetre norveškog arktičkog bakalara, pored omega-3 masnih kiselina, sadrži i vitamine A, D i E, koji doprinose čovekovoj vitalnosti i zdravlju.</p>
 <p>Apsorpciju vitamina A pomažu vitamini C, D, E, F, B kompleks, minerali cink i kalcijum, a apsorpciju odmažu kafa, alkohol, mineralna ulja, preteran unos gvožđa, te manjak vitamina D.</p>
-        </article>
+          </article>
+        </div>
       </div>
-    </section>
+    </div>
 
     <section class="section section-ice" aria-labelledby="article-products-title">
       <div class="container">
@@ -360,7 +367,7 @@
 
   <!-- START: scripts -->
 <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-<script src="../assets/js/main.js?v=d6b1aa2b" defer></script>
+<script src="../assets/js/main.js?v=64654dd5" defer></script>
 <!-- END: scripts -->
 </body>
 </html>
