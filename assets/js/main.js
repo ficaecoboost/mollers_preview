@@ -125,6 +125,22 @@
     applyFilter(valid ? hash : 'sve');
   }
 
+  /* 5. IZBOR PAKOVANJA NA STRANICI PROIZVODA -------------------------------
+     Dugmad: <button class="pack-btn" data-pack-src="../assets/img/products/x.png" data-pack-alt="...">
+     (pravi ih build.ps1 iz polja packs u products.json). Klik menja sliku proizvoda. */
+  var packButtons = document.querySelectorAll('.pack-btn');
+  var packImage = document.querySelector('.product-image-frame img');
+  if (packButtons.length && packImage) {
+    packButtons.forEach(function (btn) {
+      new Image().src = btn.getAttribute('data-pack-src'); // učitaj unapred, da zamena bude trenutna
+      btn.addEventListener('click', function () {
+        packImage.src = btn.getAttribute('data-pack-src');
+        packImage.alt = btn.getAttribute('data-pack-alt');
+        packButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      });
+    });
+  }
+
   /* 6. MERENJE KLIKOVA (dataLayer) -----------------------------------------
      Linkovi imaju data-track atribut:
      - data-track="prodavnica" + data-store (+ data-product-name)   -> event: prodavnica_klik

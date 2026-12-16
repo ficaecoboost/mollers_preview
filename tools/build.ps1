@@ -206,6 +206,22 @@ foreach ($p in $products) {
 
   $usage = '<ul class="usage-list">' + ((@($p.usage) | ForEach-Object { '<li>' + (Format-Text $_) + '</li>' }) -join '') + '</ul>'
 
+  # Više pakovanja (polje packs, npr. FORTE 112 / 30 kapsula): dugmad ispod slike menjaju sliku (main.js, deo 5).
+  # Prvo pakovanje je slika koja se prikazuje kad se stranica otvori.
+  $imageAlt = ConvertTo-HtmlText "$($p.name), pakovanje $packageLabel"
+  $packSwitch = ''
+  if ($p.packs) {
+    $imageAlt = ConvertTo-HtmlText "$($p.name), pakovanje $(@($p.packs)[0].label)"
+    $i = 0
+    $packButtons = (@($p.packs) | ForEach-Object {
+      $pressed = if ($i -eq 0) { 'true' } else { 'false' }
+      $i++
+      $alt = ConvertTo-HtmlText "$($p.name), pakovanje $($_.label)"
+      "                <button type=`"button`" class=`"pack-btn`" aria-pressed=`"$pressed`" data-pack-src=`"{{ROOT}}$($_.image)`" data-pack-alt=`"$alt`">$(ConvertTo-HtmlText $_.label)</button>"
+    }) -join "`n"
+    $packSwitch = "`n              <div class=`"pack-switch`" role=`"group`" aria-label=`"Pakovanje`">`n$packButtons`n              </div>"
+  }
+
   $tokens = [ordered]@{
     '{{META_TITLE}}'        = ConvertTo-HtmlText $metaTitle
     '{{META_DESCRIPTION}}'  = ConvertTo-HtmlText $metaDesc
@@ -225,7 +241,8 @@ foreach ($p in $products) {
     '{{USAGE}}'             = $usage
     '{{WARNINGS}}'          = Format-Text $p.warnings
     '{{IMAGE}}'             = $p.image
-    '{{IMAGE_ALT}}'         = ConvertTo-HtmlText "$($p.name), pakovanje $packageLabel"
+    '{{IMAGE_ALT}}'         = $imageAlt
+    '{{PACK_SWITCH}}'       = $packSwitch
     '{{STORES}}'            = New-StoreList (ConvertTo-HtmlText $p.name)
   }
 

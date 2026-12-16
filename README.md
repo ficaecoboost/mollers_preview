@@ -45,6 +45,7 @@ Delovi stranice između `<!-- START: ime -->` i `<!-- END: ime -->` se **prepisu
 2. Izmeni polje (npr. `package`, `usage`, `warnings`).
    - `**tekst**` = podebljano
    - `\n` = novi red (npr. u tabeli)
+   - `packs` (nije obavezno) = više pakovanja sa svojom slikom, npr. FORTE: `[{ "label": "112 kapsula", "image": "..." }, { "label": "30 kapsula", "image": "..." }]`. Ispod slike se pojave dugmad koja menjaju sliku; prvo pakovanje se prikazuje kad se stranica otvori.
 3. Pokreni `tools/build.bat`.
 
 ### Dodaš proizvod

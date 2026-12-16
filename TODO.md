@@ -12,7 +12,6 @@ Stanje: 15.12.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispo
   - Blog "5 razloga...": deo o depresiji i trudnoći
   - Blog "Kako pripremiti kožu za sunce?": "može poboljšati elastičnost kože", "fotoprotektivni efekat"
   - Blog "Koji su najbolji izvori...": "smanjuju rizik za nastanak aritmija..."
-- [ ] **FORTE Omega-3**: oznaka je "112/30 kom." (po komentaru klijenta). Čeka se slika kutije od 30 kapsula.
 - [ ] **Prodavnice ("Gde kupiti")**: ista lista od 11 prodavnica stoji ispod svih 10 proizvoda. Proveriti sa klijentom da li svaka prodavnica ima svaki proizvod. Linkove za Lilly, BENU i Dr.Max ručno otvoriti u browseru (blokiraju automatsku proveru).
 - [ ] **Tab "Kapsule i tablete"** na stranici Proizvodi: klijent je napisao "Total su kapsule + tablete, dodaj i taj tab". Sada je jedan tab za sve kapsule i Total. Potvrditi da nije mislila na poseban tab samo za Total.
 - [ ] **Predlozi za komentar** (poslati 15.12.2026): pravna dokumenta (Politika privatnosti i kolačića, Opšti uslovi) i oznake (#) i filter na blogu, kao na mollers.hr/saznajte-vise.
@@ -25,7 +24,6 @@ Stanje: 15.12.2026. Sve stranice su napravljene. Čekamo materijal i odluke ispo
 - [ ] **Packshot-ovi** svih 10 proizvoda, PNG na providnoj pozadini. Sada su privremeno slike sa focusimcshop.rs. Na nekima je strano pakovanje (npr. Jelly Fish jagoda i Total imaju rumunski tekst).
 - [ ] **Logo** u SVG (svetla i tamna verzija). Sada je privremeno logo sa focusimcshop.rs (beli natpis, radi samo na tamnoj pozadini).
 - [ ] **Hero video ili KV.** Sada je slika sa focusimcshop.rs. Uputstvo za video je u komentaru u `index.html`.
-- [ ] **Blog slike u većoj rezoluciji.** Sa shopa su samo 433x203 px.
 - [ ] **Fontovi iz Jelly Fish kampanje** + licenca za web. Do tada: Rubik i Inter (OFL licenca, hostovano lokalno).
 - [ ] **GTM, GA4 i Facebook pixel ID.** Upisuju se u `partials/gtm-head.html` i `partials/gtm-body.html`, pa build.
 - [ ] **Politika privatnosti i politika kolačića** (pravni tekst). Stranice postoje sa placeholderom i oznakom `noindex`. Kad tekst stigne, ukloni `<meta name="robots" content="noindex, follow">`.
@@ -39,7 +37,7 @@ Bez zdravstvenih i nutritivnih tvrdnji. Sav ostali tekst je sa focusimcshop.rs.
 
 - **Početna:** "Iz Norveške, od 1854.", oznake "1854. godina osnivanja / Norveška zemlja porekla / 3 linije ulje, ribice, kapsule", "Pogledaj proizvode", "Tri linije, jedna tradicija", "Izaberite oblik koji vašoj porodici najviše odgovara.", "Gde kupiti", "Pronađite svoj Möller's", "Möller's proizvodi su dostupni u apotekama, drogerijama i online prodavnicama.", "Saznajte više o omega-3 i vitaminima"
 - **Linije** (`products.json` -> `lines[].intro`): "Prepoznatljiva zelena boca. Möller's ulje jetre bakalara iz Norveške, u tri ukusa." / "Möller's omega-3 u obliku gumenih ribica, u četiri ukusa." / "Möller's FORTE Omega-3, Möller's OMEGACORE i Möller's Total, u obliku kapsula i tableta."
-- **Proizvodi:** "Iz iste linije", "Detaljnije", "Gde kupiti" i nazivi prodavnica na oznakama
+- **Proizvodi:** "Iz iste linije", "Detaljnije", "Gde kupiti" i nazivi prodavnica na oznakama, dugmad "112 kapsula" / "30 kapsula" na FORTE Omega-3
 - **Stranica Proizvodi:** "Möller's ponuda" (uvodni tekst je od klijenta, komentari 05.11.2026)
 - **Omega-3:** nadnaslovi "ALA, EPA i DHA", "Omega-3 i zdravlje"
 - **Vitamini:** naslov "Zdrave navike za ceo život" (fraza sa početne strane focusimcshop.rs/mollers)
@@ -74,3 +72,6 @@ Bez zdravstvenih i nutritivnih tvrdnji. Sav ostali tekst je sa focusimcshop.rs.
   - kapsule: oznake "112/30 kom.", "60 kom.", "14+14 kom." uz "kapsule" / "kapsule + tablete"
   - schema.org `url` proizvoda vodi na stranicu proizvoda (ranije focusimcshop.rs); polje `shopUrl` uklonjeno (bilo je isto kao `sourceUrl`)
 - [x] Redirekcije: stari sajt popisan preko Wayback Machine arhive (55 adresa), vidi `redirect-map.csv` i `.htaccess`. Stara vest o brendu LITOZIN i ostale vesti vode na Blog.
+- [x] 16.12.2026:
+  - blog: 5 naslovnih slika zamenjeno fotografijama iz paketa "Heritage photos" (1200x563 px, isti nazivi fajlova, novi alt tekstovi). Neiskorišćene: ORKLA_bildepakke_full_5, 6, 10, 13 i 14.
+  - FORTE Omega-3: slika kutije od 30 kapsula (`forte-omega-3-30.png`, nova slika na istoj zelenoj podlozi kao ostale kapsule) i dugmad "112 kapsula" / "30 kapsula" ispod slike koja menjaju sliku. Pakovanja se upisuju u polje `packs` u `products.json`; isto radi za svaki proizvod.

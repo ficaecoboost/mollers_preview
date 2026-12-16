@@ -312,6 +312,10 @@
       ],
       "warnings": "Preporučene dnevne doze ne smeju se prekoračiti. Proizvod nije namenjen osobama koje su preosetljive na ribu ili bilo koji sastojak proizvoda kao ni osobama sa hemofilijom. Oprez i prethodna konsultacija sa lekarom je neophodna kod osoba koje su na antitrombotskoj terapiji. Obustaviti primenu proizvoda 7 dana pre operativnog zahvata. Trudnicama i dojiljama se pre primene proizvoda preporučuje savet lekara. Ne koristiti istovremeno sa drugim proizvodima koji sadrže vitamin D.",
       "image": "assets/img/products/forte-omega-3.png",
+      "packs": [
+        { "label": "112 kapsula", "image": "assets/img/products/forte-omega-3.png" },
+        { "label": "30 kapsula", "image": "assets/img/products/forte-omega-3-30.png" }
+      ],
       "sourceUrl": "https://focusimcshop.rs/proizvod/mollers-forte-omega-3-112-kapsula/"
     },
     {
